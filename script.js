@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded',()=>
     products.forEach(product =>{
         const productDiv = document.createElement('div')
         productDiv.classList.add('product')
-        productDiv.innerHTML = `<span>${product.name} -$${product.prices.toFixed(2)} </span>
+        productDiv.innerHTML = `<span>${product.name} -$${product.prices.toFixed(2)}  </span>
         <button data-id="${product.id}">Add to Cart</button>`
         productList.appendChild(productDiv)
 
@@ -25,6 +25,11 @@ document.addEventListener('DOMContentLoaded',()=>
     // console.log(cart);        
     // addToCart(product
 productList.addEventListener('click',(e)=>{
+    // console.log(cart);
+    // console.log(cartItems);
+    // console.log(productList);
+    // console.log(products);
+    
     if(e.target.tagName === 'BUTTON'){
         
         const productId =  parseInt(e.target.getAttribute('data-id'))
@@ -54,11 +59,12 @@ console.log("Hii");
             console.log(totalPrice);
             
             const cartItem = document.createElement('div')
-            cartItem.innerHTML = `${item.name} - $${item.prices.toFixed(2)}`
+            cartItem.innerHTML = `${item.name} - $${item.prices.toFixed(2)} <button>Remove</button>`
             cartItems.appendChild(cartItem)
             totalPriceDisplay.textContent = `${totalPrice.toFixed(2)}`
         })
 }
+
 else{
         cartTotalMessage.classList.add("hidden")
     }
